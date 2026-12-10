@@ -1,2 +1,8 @@
 node_modules/
 dist/
+.eslintcache
+
+# Editor directories and files
+.zed
+.vscode
+.idea
