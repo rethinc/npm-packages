@@ -2,10 +2,19 @@
   "name": "@rethinc/lint",
   "version": "0.1.0",
   "description": "Shared lint configuration",
+  "homepage": "https://github.com/rethinc/npm-packages/blob/main/packages/lint/README.md",
+  "bugs": {
+    "url": "https://github.com/rethinc/npm-packages/issues"
+  },
   "license": "MPL-2.0",
   "author": {
     "name": "re:thinc",
     "url": "https://rethinc.ch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rethinc/npm-packages.git",
+    "directory": "packages/lint"
   },
   "type": "module",
   "files": [
@@ -37,6 +46,8 @@
     "node": ">=22.12"
   },
   "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com",
     "exports": {
       "./app/eslint": "./dist/eslint/app.js",
       "./app/stylelint": "./dist/stylelint/app.js",

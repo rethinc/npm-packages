@@ -1,6 +1,13 @@
 # @rethinc/lint
 
-## Usage
+## Installation
+
+~/.npmrc with a GitHub token with `read:packages`
+
+```
+@rethinc:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=<token>
+```
 
 ```sh
 pnpm add -D @rethinc/lint eslint jiti oxlint prettier
@@ -9,8 +16,10 @@ pnpm add -D @rethinc/lint eslint jiti oxlint prettier
 With CSS
 
 ```sh
-pnpm add -D stylelint
+pnpm add -D @rethinc/lint eslint jiti oxlint prettier stylelint
 ```
+
+## Usage
 
 Every config is imported as `@rethinc/lint/<variant>/<tool>`:
 

@@ -1,0 +1,99 @@
+name: publish-lint-package
+
+on:
+  push:
+    branches: [main]
+    paths: ["packages/lint/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-lint-package
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  packages: write
+
+env:
+  PACKAGE: "@rethinc/lint"
+  PACKAGE_DIR: packages/lint
+  TAG_PREFIX: lint@
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Configure registry
+        run: |
+          cat >> ~/.npmrc <<'EOF'
+          @rethinc:registry=https://npm.pkg.github.com
+          //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+          EOF
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Show Node version
+        run: pnpm exec node --version
+
+      - name: Verify
+        run: pnpm verify
+
+      - name: Determine version
+        id: version
+        working-directory: ${{ env.PACKAGE_DIR }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          current=$(pnpm pkg get version)
+          if pnpm view "$PACKAGE@$current" version 2>/dev/null | grep -qx "$current"; then
+            echo "version=${current%.*}.$(( ${current##*.} + 1 ))" >> "$GITHUB_OUTPUT"
+            echo "bump=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=$current" >> "$GITHUB_OUTPUT"
+            echo "bump=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Bump version
+        if: steps.version.outputs.bump == 'true'
+        working-directory: ${{ env.PACKAGE_DIR }}
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: pnpm version "$VERSION" --no-git-tag-version
+
+      - name: Publish
+        working-directory: ${{ env.PACKAGE_DIR }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm publish --no-git-checks
+
+      - name: Commit, tag and push version
+        if: steps.version.outputs.bump == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Publish $PACKAGE $VERSION"
+          git pull --rebase origin main
+          git tag "$TAG_PREFIX$VERSION"
+          git push --atomic origin HEAD:main "$TAG_PREFIX$VERSION"
+
+      - name: Tag and push
+        if: steps.version.outputs.bump != 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          git tag "$TAG_PREFIX$VERSION"
+          git push origin "$TAG_PREFIX$VERSION"
