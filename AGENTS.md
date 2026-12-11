@@ -5,6 +5,9 @@
 ## Code
 
 - Don't write comments when the code already explains itself, comment only non-obvious behavior.
+- Test observable behavior through the public interface, not implementation details or exact generated code.
+- Don't extract code into separate modules just to make it testable, test the behavior where it lives.
+- Prefer real dependencies over mocks when they're fast and deterministic, mock only the rest (network, time, external services, hard-to-trigger failures).
 
 ## Documentation
 
