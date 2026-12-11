@@ -1,0 +1,71 @@
+{
+  "name": "@rethinc/vue-examples",
+  "version": "0.1.0",
+  "description": "Vite plugin to test vue files isolated",
+  "homepage": "https://github.com/rethinc/npm-packages/blob/main/packages/vue-examples/README.md",
+  "bugs": {
+    "url": "https://github.com/rethinc/npm-packages/issues"
+  },
+  "license": "MPL-2.0",
+  "author": {
+    "name": "re:thinc",
+    "url": "https://rethinc.ch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rethinc/npm-packages.git",
+    "directory": "packages/vue-examples"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/vitePlugin.js"
+    },
+    "./setup": {
+      "import": "./dist/setup.js"
+    }
+  },
+  "types": "./dist/vitePlugin.d.ts",
+  "scripts": {
+    "build": "vite build",
+    "prepack": "pnpm run build",
+    "lint:check": "oxlint . && eslint . --cache",
+    "lint:fix": "oxlint . --fix && eslint . --fix --cache",
+    "format:check": "prettier --check --experimental-cli .",
+    "format:fix": "prettier --write --experimental-cli .",
+    "types:check": "vue-tsc --noEmit",
+    "test:unit": "vitest run --silent=passed-only",
+    "check": "run-p lint:check format:check types:check",
+    "fix": "run-s -c lint:fix format:fix",
+    "verify": "run-p check test:unit build"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
+  },
+  "peerDependencies": {
+    "vite": "^8.0.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.0.0"
+  },
+  "devDependencies": {
+    "@rethinc/lint": "workspace:^",
+    "@types/node": "^26.6.11",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "eslint": "^10.16.0",
+    "jiti": "^2.7.0",
+    "npm-run-all2": "^9.1.0",
+    "oxlint": "~1.94.0",
+    "prettier": "~3.10.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.2",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5",
+    "vue-tsc": "^3.4.1"
+  }
+}
