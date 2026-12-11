@@ -33,13 +33,17 @@ export const usePerson = createQuery({
 
 ```vue
 <script setup lang="ts">
+import { isUntypedError } from '@rethinc/vue/asyncData'
+
 const route = useRoute()
 const { state, refetch } = usePerson(() => route.params.id)
 </script>
 
 <template>
   <p v-if="state.status === 'loading'">Loading…</p>
-  <p v-else-if="state.status === 'error'">{{ state.error.message }}</p>
+  <p v-else-if="state.status === 'error'">
+    {{ isUntypedError(state.error) ? 'Unexpected error' : state.error.code }}
+  </p>
   <PersonDetail v-else-if="state.status === 'loaded'" :person="state.data" />
 </template>
 ```
