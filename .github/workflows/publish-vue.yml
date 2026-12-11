@@ -1,4 +1,4 @@
-name: publish-vue-package
+name: Publish @rethinc/vue
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   publish:
-    uses: ./.github/workflows/publish-package.yml
+    uses: ./.github/workflows/publish-npm-package.yml
     with:
       package: "@rethinc/vue"
       package-dir: packages/vue

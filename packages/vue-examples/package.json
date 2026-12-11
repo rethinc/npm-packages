@@ -1,7 +1,7 @@
 {
   "name": "@rethinc/vue-examples",
   "version": "0.1.0",
-  "description": "Vite plugin to test vue files isolated",
+  "description": "Vite plugin to develop and test Vue components in isolation",
   "homepage": "https://github.com/rethinc/npm-packages/blob/main/packages/vue-examples/README.md",
   "bugs": {
     "url": "https://github.com/rethinc/npm-packages/issues"
@@ -21,14 +21,9 @@
     "dist"
   ],
   "exports": {
-    ".": {
-      "import": "./dist/vitePlugin.js"
-    },
-    "./setup": {
-      "import": "./dist/setup.js"
-    }
+    ".": "./dist/vitePlugin.js",
+    "./setup": "./dist/setup.js"
   },
-  "types": "./dist/vitePlugin.d.ts",
   "scripts": {
     "build": "vite build",
     "prepack": "pnpm run build",
@@ -41,6 +36,9 @@
     "check": "run-p lint:check format:check types:check",
     "fix": "run-s -c lint:fix format:fix",
     "verify": "run-p check test:unit build"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   },
   "publishConfig": {
     "access": "public",

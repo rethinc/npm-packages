@@ -1,4 +1,5 @@
 import vue from '@vitejs/plugin-vue'
+import { builtinModules } from 'node:module'
 import { defineConfig } from 'vite'
 import dts from 'vite-plugin-dts'
 
@@ -15,8 +16,7 @@ export default defineConfig({
         setup: 'src/setup.ts',
         'examples-app-main': 'src/examples-app/main.ts',
       },
-      fileName: (format, entryName) => {
-        console.log('fileName', format, entryName)
+      fileName: (_format, entryName) => {
         if (entryName !== 'examples-app-main') {
           return `${entryName}.js`
         }
@@ -26,10 +26,9 @@ export default defineConfig({
     },
     rollupOptions: {
       external: [
+        ...builtinModules,
+        /^node:/,
         'vite',
-        'path',
-        'fs/promises',
-        'url',
         /^virtual:vue-examples-/,
         'vue',
         'vue-router',

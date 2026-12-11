@@ -1,4 +1,4 @@
-name: publish-lint-package
+name: Publish @rethinc/lint
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   publish:
-    uses: ./.github/workflows/publish-package.yml
+    uses: ./.github/workflows/publish-npm-package.yml
     with:
       package: "@rethinc/lint"
       package-dir: packages/lint
