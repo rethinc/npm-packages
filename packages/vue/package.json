@@ -6,7 +6,7 @@
   "bugs": {
     "url": "https://github.com/rethinc/npm-packages/issues"
   },
-  "license": "MIT",
+  "license": "MPL-2.0",
   "author": {
     "name": "re:thinc",
     "url": "https://rethinc.ch"

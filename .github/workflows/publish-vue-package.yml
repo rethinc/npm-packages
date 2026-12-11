@@ -1,0 +1,19 @@
+name: publish-vue-package
+
+on:
+  push:
+    branches: [main]
+    paths: ["packages/vue/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/publish-package.yml
+    with:
+      package: "@rethinc/vue"
+      package-dir: packages/vue
+      tag-prefix: vue@
