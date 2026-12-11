@@ -2,7 +2,6 @@ import {
   type AsyncStatus,
   type DataState,
   type EntryKey,
-  type UseMutationOptions,
   type UseQueryOptions,
   useMutation as usePiniaMutation,
   useQuery as usePiniaQuery,
@@ -39,61 +38,23 @@ type QueryOptions<TParams extends unknown[], TData, TError> = Omit<
 
 type Definition<TOptions> = TOptions | (() => TOptions)
 
-type PiniaMutationOptions<TData, TVars> = UseMutationOptions<TData, TVars, unknown>
-type PiniaOnError<TData, TVars> = Parameters<
-  NonNullable<PiniaMutationOptions<TData, TVars>['onError']>
->
-type PiniaOnSettled<TData, TVars> = Parameters<
-  NonNullable<PiniaMutationOptions<TData, TVars>['onSettled']>
->
-
-type MutationOptions<TData, TVars, TError> = Omit<
-  PiniaMutationOptions<TData, TVars>,
-  'mutation' | 'onError' | 'onSettled'
-> & {
+type MutationOptions<TData, TVars, TError> = {
   mutation: (vars: TVars) => ResultAsync<TData, TError>
   invalidates?: EntryKey[] | ((vars: TVars) => EntryKey[])
-  onError?: (
-    error: TError | UntypedError,
-    vars: PiniaOnError<TData, TVars>[1],
-    context: PiniaOnError<TData, TVars>[2],
-  ) => unknown
-  onSettled?: (
-    data: PiniaOnSettled<TData, TVars>[0],
-    error: TError | UntypedError | undefined,
-    vars: PiniaOnSettled<TData, TVars>[2],
-    context: PiniaOnSettled<TData, TVars>[3],
-  ) => unknown
 }
 
 export const createMutation =
   <TData, TError, TVars = void>(definition: Definition<MutationOptions<TData, TVars, TError>>) =>
   () => {
-    const {
-      mutation,
-      invalidates = [],
-      onError,
-      onSettled,
-      ...options
-    } = resolveDefinition(definition)
+    const { mutation, invalidates = [] } = resolveDefinition(definition)
     const queryCache = useQueryCache()
     const { state, asyncStatus, mutateAsync } = usePiniaMutation<TData, TVars, unknown>({
-      ...options,
       mutation: (vars) => rejectOnErr(() => mutation(vars)),
-      onError: (error, vars, context) => onError?.(toPublicError<TError>(error), vars, context),
-      onSettled: (data, error, vars, context) =>
-        onSettled?.(
-          data,
-          error === undefined ? undefined : toPublicError<TError>(error),
-          vars,
-          context,
-        ),
-      onSuccess: (data, vars, context) => {
+      onSuccess: (_data, vars) => {
         const keys = typeof invalidates === 'function' ? invalidates(vars) : invalidates
         for (const key of keys) {
           void queryCache.invalidateQueries({ key })
         }
-        return options.onSuccess?.(data, vars, context)
       },
     })
     const mutate = (vars: TVars): ResultAsync<TData, TError | UntypedError> =>

@@ -33,9 +33,10 @@
     "format:check": "prettier --check --experimental-cli .",
     "format:fix": "prettier --write --experimental-cli .",
     "types:check": "tsc",
+    "test:unit": "vitest run --silent=passed-only",
     "check": "run-p lint:check format:check types:check",
     "fix": "run-s -c lint:fix format:fix",
-    "verify": "run-p check build"
+    "verify": "run-p check test:unit build"
   },
   "publishConfig": {
     "access": "public",
@@ -71,6 +72,7 @@
     "pinia": "^4.1.0",
     "prettier": "~3.10.1",
     "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
     "vue": "^3.5.47"
   }
 }
