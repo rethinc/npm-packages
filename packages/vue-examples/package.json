@@ -1,6 +1,6 @@
 {
   "name": "@rethinc/vue-examples",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Vite plugin to develop and test Vue components in isolation",
   "homepage": "https://github.com/rethinc/npm-packages/blob/main/packages/vue-examples/README.md",
   "bugs": {
