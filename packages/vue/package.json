@@ -1,6 +1,6 @@
 {
   "name": "@rethinc/vue",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Async data, context and error helpers for Vue apps",
   "homepage": "https://github.com/rethinc/npm-packages/blob/main/packages/vue/README.md",
   "bugs": {
