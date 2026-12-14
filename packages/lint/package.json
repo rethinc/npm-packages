@@ -1,6 +1,6 @@
 {
   "name": "@rethinc/lint",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Shared lint configuration",
   "homepage": "https://github.com/rethinc/npm-packages/blob/main/packages/lint/README.md",
   "bugs": {
