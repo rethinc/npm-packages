@@ -1,0 +1,19 @@
+name: Publish @rethinc/create-app
+
+on:
+  push:
+    branches: [main]
+    paths: ['packages/create-app/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/publish-npm-package.yml
+    with:
+      package: '@rethinc/create-app'
+      package-dir: packages/create-app
+      tag-prefix: create-app@
