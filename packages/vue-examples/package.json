@@ -43,24 +43,24 @@
   },
   "devDependencies": {
     "@rethinc/lint": "workspace:^",
-    "@types/node": "^26.6.11",
+    "@types/node": "catalog:",
     "@vitejs/plugin-vue": "^6.1.1",
-    "eslint": "^10.16.0",
-    "jiti": "^2.7.0",
-    "npm-run-all2": "^9.1.0",
-    "oxlint": "~1.94.0",
-    "typescript": "~6.0.3",
-    "vite": "^8.4.2",
+    "eslint": "catalog:",
+    "jiti": "catalog:",
+    "npm-run-all2": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
     "vite-plugin-dts": "^5.1.2",
-    "vitest": "^5.1.2",
-    "vue": "^3.5.47",
-    "vue-router": "^4.6.5",
+    "vitest": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:",
     "vue-tsc": "^3.4.1"
   },
   "peerDependencies": {
-    "vite": "^8.0.0",
-    "vue": "^3.5.0",
-    "vue-router": "^4.0.0"
+    "vite": "catalog:",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

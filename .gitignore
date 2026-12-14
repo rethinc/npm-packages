@@ -6,3 +6,6 @@ dist/
 .zed
 .vscode
 .idea
+
+# Exported by packages/create-app/scripts/exportCatalog.ts
+packages/create-app/catalog.json

@@ -47,31 +47,23 @@
     "verify": "run-p check test:unit build"
   },
   "devDependencies": {
-    "@pinia/colada": "^1.4.9",
+    "@pinia/colada": "catalog:",
     "@rethinc/lint": "workspace:^",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^10.16.0",
-    "jiti": "^2.7.0",
-    "neverthrow": "^8.2.0",
-    "npm-run-all2": "^9.1.0",
-    "oxlint": "~1.94.0",
-    "pinia": "^4.1.0",
-    "typescript": "~6.0.3",
-    "vitest": "^5.1.2",
-    "vue": "^3.5.47"
+    "eslint": "catalog:",
+    "jiti": "catalog:",
+    "neverthrow": "catalog:",
+    "npm-run-all2": "catalog:",
+    "oxlint": "catalog:",
+    "pinia": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:"
   },
   "peerDependencies": {
-    "@pinia/colada": "^1.4.0",
-    "neverthrow": "^8.2.0",
-    "pinia": "^4.0.0",
-    "vue": "^3.5.0"
-  },
-  "peerDependenciesMeta": {
-    "@pinia/colada": {
-      "optional": true
-    },
-    "pinia": {
-      "optional": true
-    }
+    "@pinia/colada": "catalog:",
+    "neverthrow": "catalog:",
+    "pinia": "catalog:",
+    "vue": "catalog:"
   }
 }

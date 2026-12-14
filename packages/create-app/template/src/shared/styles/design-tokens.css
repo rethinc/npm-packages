@@ -1,0 +1,45 @@
+:root {
+  /* Palette */
+  --palette-white: oklch(100% 0 0deg);
+  --palette-grey-500: oklch(50% 0 0deg);
+  --palette-grey-900: oklch(21% 0 0deg);
+  --palette-violet-500: oklch(55% 0.25 295deg);
+  --palette-pink-500: oklch(65% 0.24 355deg);
+
+  /* Semantic colors */
+  --color-bg: var(--palette-white);
+  --color-text: var(--palette-grey-900);
+  --color-text-muted: var(--palette-grey-500);
+  --color-accent-from: var(--palette-violet-500);
+  --color-accent-to: var(--palette-pink-500);
+
+  /* Typography */
+  --font-family: system-ui, sans-serif;
+  --font-size: 1rem;
+  --font-size-l: 1.5rem;
+  --font-weight: 400;
+  --font-weight-semi-bold: 600;
+  --font-weight-bold: 700;
+  --font-line-height: 1.5;
+  --font-underline-offset: 0.2em;
+  --font-baseline-shift: -0.125em;
+
+  /* Spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-4: 1rem;
+
+  /* Sizes */
+  --size-element: 1.5rem;
+
+  /* Radius */
+
+  /* Borders */
+  --border: 1px solid var(--color-text-muted);
+
+  /* Shadows */
+
+  /* Z-index */
+
+  /* Motion */
+}

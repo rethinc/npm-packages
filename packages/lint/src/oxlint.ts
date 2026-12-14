@@ -1,6 +1,7 @@
 import type { OxlintConfig } from 'oxlint'
 
 export default {
+  ignorePatterns: ['**/generated/'],
   plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'vue', 'vitest', 'import'],
   env: {
     browser: true,

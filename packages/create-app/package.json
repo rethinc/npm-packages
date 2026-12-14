@@ -1,0 +1,61 @@
+{
+  "name": "@rethinc/create-app",
+  "version": "0.1.0",
+  "description": "Scaffold an opinionated rethinc Vue app",
+  "homepage": "https://github.com/rethinc/npm-packages/blob/main/packages/create-app/README.md",
+  "bugs": {
+    "url": "https://github.com/rethinc/npm-packages/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "re:thinc",
+    "url": "https://rethinc.ch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rethinc/npm-packages.git",
+    "directory": "packages/create-app"
+  },
+  "bin": {
+    "create-app": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "template",
+    "catalog.json"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "catalog:export": "node scripts/exportCatalog.ts",
+    "build": "pnpm catalog:export && tsc -p tsconfig.build.json",
+    "lint:check": "oxlint . && eslint . --cache",
+    "lint:fix": "oxlint . --fix && eslint . --fix --cache",
+    "format:check": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "types:check": "tsc",
+    "test:e2e": "node --test 'e2e/**/*.test.ts'",
+    "check": "run-p lint:check format:check types:check",
+    "fix": "run-s -c lint:fix format:fix",
+    "verify": "pnpm catalog:export && run-p check build test:e2e"
+  },
+  "dependencies": {
+    "magicast": "^0.5.5"
+  },
+  "devDependencies": {
+    "@rethinc/lint": "workspace:^",
+    "@tsconfig/node22": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "jiti": "catalog:",
+    "npm-run-all2": "catalog:",
+    "oxlint": "catalog:",
+    "typescript": "catalog:",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  }
+}

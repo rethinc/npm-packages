@@ -1,0 +1,20 @@
+@layer reset, base;
+
+@import url('./design-tokens.css');
+@import url('./browser-reset.css');
+@import url('./typography.css');
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  font-weight: var(--font-weight);
+  line-height: var(--font-line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+#app {
+  height: 100%;
+}

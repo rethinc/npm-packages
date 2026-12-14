@@ -4,5 +4,5 @@ export default {
   semi: false,
   singleQuote: true,
   sortImports: true,
-  ignorePatterns: ['**/src/**/generated/'],
+  ignorePatterns: ['**/generated/'],
 } satisfies OxfmtConfig

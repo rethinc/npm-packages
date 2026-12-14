@@ -1,0 +1,43 @@
+@layer base {
+  h1 {
+    font-size: var(--font-size-l);
+    font-weight: var(--font-weight-bold);
+  }
+
+  h2 {
+    font-size: var(--font-size);
+    font-weight: var(--font-weight-bold);
+  }
+
+  h3 {
+    font-size: var(--font-size);
+    font-weight: var(--font-weight-semi-bold);
+  }
+
+  a {
+    font-weight: var(--font-weight-semi-bold);
+    text-decoration: underline;
+    text-underline-offset: var(--font-underline-offset);
+  }
+
+  /* Lists with a class are styled by their component, see browser-reset.css */
+  :is(ul, ol):not([class]) {
+    padding-inline-start: var(--spacing-4);
+  }
+
+  ul:not([class]) {
+    list-style: disc;
+  }
+
+  ol:not([class]) {
+    list-style: decimal;
+  }
+
+  :is(ul, ol):not([class]) > li + li {
+    margin-top: var(--spacing-1);
+  }
+
+  :is(ul, ol):not([class]) > li::marker {
+    color: var(--color-text-muted);
+  }
+}
