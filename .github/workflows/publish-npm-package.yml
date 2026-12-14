@@ -21,6 +21,7 @@ env:
   PACKAGE: ${{ inputs.package }}
   PACKAGE_DIR: ${{ inputs.package-dir }}
   TAG_PREFIX: ${{ inputs.tag-prefix }}
+  NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 jobs:
   publish:
@@ -57,8 +58,6 @@ jobs:
       - name: Determine version
         id: version
         working-directory: ${{ env.PACKAGE_DIR }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           current=$(pnpm pkg get version)
           if pnpm view "$PACKAGE@$current" version 2>/dev/null | grep -qx "$current"; then
@@ -78,8 +77,6 @@ jobs:
 
       - name: Publish
         working-directory: ${{ env.PACKAGE_DIR }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm publish --no-git-checks
 
       - name: Commit, tag and push version
