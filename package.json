@@ -1,16 +1,21 @@
 {
   "name": "rethinc-npm-packages",
   "private": true,
+  "type": "module",
   "scripts": {
-    "fix": "pnpm -r fix",
-    "verify": "pnpm -r verify"
+    "fix": "pnpm -r fix && oxfmt",
+    "verify": "pnpm -r verify && oxfmt --check"
   },
-  "packageManager": "pnpm@12.29.0",
+  "devDependencies": {
+    "@rethinc/lint": "workspace:*",
+    "oxfmt": "~0.82.0"
+  },
   "devEngines": {
     "runtime": {
       "name": "node",
       "version": "26.15.0",
       "onFail": "download"
     }
-  }
+  },
+  "packageManager": "pnpm@12.29.0"
 }

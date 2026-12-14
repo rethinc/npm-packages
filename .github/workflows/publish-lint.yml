@@ -3,7 +3,7 @@ name: Publish @rethinc/lint
 on:
   push:
     branches: [main]
-    paths: ["packages/lint/**"]
+    paths: ['packages/lint/**']
   workflow_dispatch:
 
 permissions:
@@ -14,6 +14,6 @@ jobs:
   publish:
     uses: ./.github/workflows/publish-npm-package.yml
     with:
-      package: "@rethinc/lint"
+      package: '@rethinc/lint'
       package-dir: packages/lint
       tag-prefix: lint@

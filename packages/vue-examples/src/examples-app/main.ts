@@ -1,5 +1,4 @@
 import './env.d.ts'
-
 import setup from 'virtual:vue-examples-setup'
 import { createApp } from 'vue'
 

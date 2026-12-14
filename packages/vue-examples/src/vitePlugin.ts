@@ -1,5 +1,6 @@
 import * as path from 'path'
 import * as url from 'url'
+
 import { PluginOption } from 'vite'
 
 import { serveExamplesPage } from './examplesPage'

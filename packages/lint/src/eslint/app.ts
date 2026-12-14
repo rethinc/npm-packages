@@ -1,88 +1,72 @@
-import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Linter } from 'eslint'
-import { defineConfigWithVueTs } from '@vue/eslint-config-typescript'
+import { fileURLToPath } from 'node:url'
+
 import pluginVueI18n from '@intlify/eslint-plugin-vue-i18n'
+import { defineConfigWithVueTs } from '@vue/eslint-config-typescript'
+import type { ESLint, Linter } from 'eslint'
+import boundaries from 'eslint-plugin-boundaries'
+
 import baseConfig from './base.ts'
 import { codeStyleSyntax } from './restrictedSyntax.ts'
 
-type ImportPattern = {
-  group?: string[]
-  regex?: string
-  message: string
-}
-
-const restrictImports = (...patterns: ImportPattern[]): Linter.RulesRecord => ({
-  'no-restricted-imports': ['error', { patterns }],
-})
-
-const subfolders = (path: string) =>
-  existsSync(path)
-    ? readdirSync(path, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory())
-        .map((entry) => entry.name)
-    : []
-
-const nonAreaFolders = ['shared', 'app']
-
-const parentImports = { group: ['..', '../*'], message: 'Use `@/` to import from other modules.' }
-
-const sharedInternals = {
-  regex: '^@/shared/[^/]+/',
-  message: 'Import shared modules only via their folder or file: `@/shared/<module>`.',
-}
-
-const otherSharedInternals = (module: string) => ({
-  ...sharedInternals,
-  regex: `^@/shared/(?!${module}/)[^/]+/`,
-})
-
-const areaInternals = {
-  regex: `^@/(?!(${nonAreaFolders.join('|')})/)[^/]+/`,
-  message: 'Import areas only via their `index.ts`: `@/<area>`.',
-}
-
-const outsideShared = {
-  regex: '^@/(?!shared/)',
-  message: 'Shared modules must stay area-independent, import only from `@/shared`.',
-}
-
-const outsideOwnArea = (area: string) => ({
-  regex: `^@/(?!shared/|${area}(/|$))`,
-  message:
-    'Areas import only from themselves and `@/shared/<module>`. Move code used by several areas to `@/shared`.',
-})
-
-// Each block lists all of its patterns, because a later block replaces the options of
-// `no-restricted-imports` instead of merging them.
-const moduleBoundaries = (rootDir: string): Linter.Config[] => {
-  const srcDir = join(rootDir, 'src')
-  const areas = subfolders(srcDir).filter((name) => !nonAreaFolders.includes(name))
-  const sharedModules = subfolders(join(srcDir, 'shared'))
-
-  return [
-    {
-      name: 'rethinc/boundaries/shell',
-      files: ['src/app/**/*.{vue,ts}'],
-      rules: restrictImports(parentImports, sharedInternals, areaInternals),
+const moduleBoundaries = (rootDir: string): Linter.Config => ({
+  name: 'rethinc/boundaries',
+  files: ['src/**/*.{vue,ts}'],
+  // The typings declare an ES default export, but the CommonJS module itself is the plugin.
+  plugins: { boundaries: boundaries as ESLint.Plugin },
+  settings: {
+    // Keyed by path, because the resolver is loaded relative to the linted file and apps don't depend on it.
+    'import/resolver': {
+      [fileURLToPath(import.meta.resolve('eslint-import-resolver-typescript'))]: {
+        project: join(rootDir, 'tsconfig.json'),
+      },
     },
-    ...areas.map((area) => ({
-      name: `rethinc/boundaries/area/${area}`,
-      files: [`src/${area}/**/*.{vue,ts}`],
-      rules: restrictImports(parentImports, sharedInternals, outsideOwnArea(area)),
-    })),
-    {
-      name: 'rethinc/boundaries/shared',
-      files: ['src/shared/**/*.{vue,ts}'],
-      rules: restrictImports(parentImports, outsideShared, sharedInternals),
-    },
-    ...sharedModules.map((module) => ({
-      name: `rethinc/boundaries/shared/${module}`,
-      files: [`src/shared/${module}/**/*.{vue,ts}`],
-      rules: restrictImports(parentImports, outsideShared, otherSharedInternals(module)),
-    })),
-  ]
-}
+    'boundaries/root-path': rootDir,
+    'boundaries/include': ['src/**/*'],
+    // The first matching element wins.
+    'boundaries/elements': [
+      { type: 'app', pattern: 'src/app', partialMatch: false },
+      { type: 'shared-module', pattern: 'src/shared/*', partialMatch: false },
+      { type: 'shared-files', pattern: 'src/shared', partialMatch: false },
+      { type: 'area', pattern: 'src/*', partialMatch: false },
+    ],
+  },
+  rules: {
+    'boundaries/dependencies': [
+      'error',
+      {
+        default: 'disallow',
+        checkInternals: true,
+        // The last matching policy wins.
+        policies: [
+          { allow: { dependency: { relationship: { to: 'internal' } } } },
+          {
+            from: { element: { type: 'app' } },
+            allow: { to: { element: { type: 'area', fileInternalPath: 'index.ts' } } },
+          },
+          {
+            allow: { to: { element: { type: 'shared-module', fileInternalPath: 'index.ts' } } },
+          },
+          {
+            from: { element: { type: ['app', 'area', 'shared-module'] } },
+            allow: { to: { element: { type: 'shared-files' } } },
+          },
+          {
+            disallow: { dependency: { relationship: { to: 'internal' }, source: '@/**' } },
+            message: 'Use relative imports inside the module.',
+          },
+          {
+            // `!internal` alone doesn't match unrelated elements, which have no relationship.
+            disallow: {
+              dependency: { relationship: { to: [null, '!internal'] }, source: '!@/**' },
+            },
+            message: 'Import other modules via `@/`, relative imports must stay inside the module.',
+          },
+        ],
+      },
+    ],
+  },
+})
 
 const pathNavigationMessage = 'Navigate by route name, not by path.'
 
@@ -109,6 +93,11 @@ export default (rootDir: string): ReturnType<typeof defineConfigWithVueTs> =>
     baseConfig,
 
     {
+      name: 'rethinc/tsconfig-root',
+      languageOptions: { parserOptions: { tsconfigRootDir: rootDir } },
+    },
+
+    {
       name: 'rethinc/route-navigation',
       files: ['**/*.{vue,ts,mts,tsx}'],
       ignores: ['**/*.d.ts'],
@@ -127,7 +116,7 @@ export default (rootDir: string): ReturnType<typeof defineConfigWithVueTs> =>
       },
     },
 
-    ...moduleBoundaries(rootDir),
+    moduleBoundaries(rootDir),
 
     {
       name: 'rethinc/router-pages',

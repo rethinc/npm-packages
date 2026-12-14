@@ -9,12 +9,15 @@ import {
 } from '@pinia/colada'
 import { err, ok, type Result, ResultAsync } from 'neverthrow'
 import { computed, type MaybeRefOrGetter, toValue } from 'vue'
+
 import { createUntypedError, isUntypedError, messageOf, type UntypedError } from './untypedError.ts'
 
 export { isUntypedError, type UntypedError } from './untypedError.ts'
 
 export type RefetchState<TError> =
-  { status: 'idle' } | { status: 'refetching' } | { status: 'error'; error: TError }
+  | { status: 'idle' }
+  | { status: 'refetching' }
+  | { status: 'error'; error: TError }
 
 export type QueryState<TData, TError> =
   | { status: 'idle' }

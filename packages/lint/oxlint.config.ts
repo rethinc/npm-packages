@@ -1,4 +1,5 @@
 import type { OxlintConfig } from 'oxlint'
+
 import config from './src/oxlint.ts'
 
 export default {

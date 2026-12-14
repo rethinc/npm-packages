@@ -3,7 +3,7 @@ name: Publish @rethinc/vue
 on:
   push:
     branches: [main]
-    paths: ["packages/vue/**"]
+    paths: ['packages/vue/**']
   workflow_dispatch:
 
 permissions:
@@ -14,6 +14,6 @@ jobs:
   publish:
     uses: ./.github/workflows/publish-npm-package.yml
     with:
-      package: "@rethinc/vue"
+      package: '@rethinc/vue'
       package-dir: packages/vue
       tag-prefix: vue@

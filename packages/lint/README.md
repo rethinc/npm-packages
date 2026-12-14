@@ -10,13 +10,13 @@
 ```
 
 ```sh
-pnpm add -D @rethinc/lint eslint jiti oxlint prettier
+pnpm add -D @rethinc/lint eslint jiti oxfmt oxlint
 ```
 
 With CSS
 
 ```sh
-pnpm add -D @rethinc/lint eslint jiti oxlint prettier stylelint
+pnpm add -D @rethinc/lint eslint jiti oxfmt oxlint stylelint
 ```
 
 ## Usage
@@ -50,10 +50,10 @@ oxlint.config.ts
 export { default } from '@rethinc/lint/app/oxlint'
 ```
 
-prettier.config.ts
+oxfmt.config.ts
 
 ```ts
-export { default } from '@rethinc/lint/app/prettier'
+export { default } from '@rethinc/lint/app/oxfmt'
 ```
 
 ### Packages
@@ -76,18 +76,10 @@ oxlint.config.ts
 export { default } from '@rethinc/lint/package/oxlint'
 ```
 
-prettier.config.ts
+oxfmt.config.ts
 
 ```ts
-export { default } from '@rethinc/lint/package/prettier'
-```
-
-### Formatting
-
-.prettierignore
-
-```
-src/**/generated/
+export { default } from '@rethinc/lint/package/oxfmt'
 ```
 
 ## License

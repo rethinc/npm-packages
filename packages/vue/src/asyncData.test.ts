@@ -1,8 +1,9 @@
 import { PiniaColada } from '@pinia/colada'
 import { err, errAsync, ok, okAsync, ResultAsync } from 'neverthrow'
 import { createPinia } from 'pinia'
-import { createApp, effectScope, nextTick, ref } from 'vue'
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest'
+import { createApp, effectScope, nextTick, ref } from 'vue'
+
 import { createMutation, createQuery, isUntypedError } from './asyncData.ts'
 
 type ApiError = { code: string }

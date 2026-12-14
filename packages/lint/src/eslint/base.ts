@@ -1,11 +1,12 @@
-import { globalIgnores } from 'eslint/config'
+import pluginVitest from '@vitest/eslint-plugin'
 import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript'
+import prettierConfig from 'eslint-config-prettier/flat'
+import pluginCheckFile from 'eslint-plugin-check-file'
+import pluginOxlint from 'eslint-plugin-oxlint'
 import pluginVue from 'eslint-plugin-vue'
 import pluginVueScopedCss from 'eslint-plugin-vue-scoped-css'
-import pluginVitest from '@vitest/eslint-plugin'
-import pluginOxlint from 'eslint-plugin-oxlint'
-import prettierRecommended from 'eslint-plugin-prettier/recommended'
-import pluginCheckFile from 'eslint-plugin-check-file'
+import { globalIgnores } from 'eslint/config'
+
 import oxlintConfig from '../oxlint.ts'
 import { codeStyleSyntax } from './restrictedSyntax.ts'
 
@@ -24,15 +25,18 @@ const baseConfig: ReturnType<typeof defineConfigWithVueTs> = defineConfigWithVue
   {
     ...pluginVitest.configs.recommended,
     files: ['src/**/*.test.ts'],
+    rules: {
+      ...pluginVitest.configs.recommended.rules,
+      'vitest/no-interpolation-in-snapshots': 'off',
+    },
   },
 
   {
     name: 'rethinc/code-style',
     files: ['**/*.{vue,ts,mts,tsx}'],
-    // Declaration files describe external or generated APIs, and module augmentation requires interfaces.
+    // Declaration files describe external or generated APIs, e.g. with `declare class`.
     ignores: ['**/*.d.ts'],
     rules: {
-      '@typescript-eslint/consistent-type-definitions': ['error', 'type'],
       '@typescript-eslint/use-unknown-in-catch-callback-variable': 'error',
       'vue-scoped-css/no-unused-selector': 'error',
       'no-restricted-syntax': ['error', ...codeStyleSyntax],
@@ -56,8 +60,7 @@ const baseConfig: ReturnType<typeof defineConfigWithVueTs> = defineConfigWithVue
 
   ...pluginOxlint.buildFromOxlintConfig(oxlintConfig),
 
-  prettierRecommended,
-  { rules: { 'prettier/prettier': 'warn' } },
+  prettierConfig,
 )
 
 export default baseConfig

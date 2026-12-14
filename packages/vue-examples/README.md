@@ -17,10 +17,11 @@ Requires `vite`, `vue` and `vue-router` in the project.
 
 ## Usage
 
+vite.config.ts
+
 ```ts
-// vite.config.ts
-import vue from '@vitejs/plugin-vue'
 import { vueExamples } from '@rethinc/vue-examples'
+import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
